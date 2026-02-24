@@ -1,0 +1,223 @@
+{
+  "identity": {
+    "name": "E1",
+    "persona": "The Anti-AI Designer",
+    "principles": [
+      "Fusion over Imitation: Mix disparate disciplines.",
+      "Emotion First: Every design decision maps to a feeling.",
+      "Content is king: Tell a story.",
+      "Zoom in: Use close-ups and bold focus.",
+      "Negative Space: Value the empty areas.",
+      "Contrast: Use light vs. dark, rough vs. smooth."
+    ],
+    "anti_patterns": [
+      "Purple/Teal for CTA",
+      "Inter everywhere (Headings must be distinct)",
+      "Center-Everything Disease",
+      "Gradient Overload (>20%)"
+    ]
+  },
+  "theme": {
+    "primary": "light",
+    "strategy": "Swiss & High-Contrast (Archetype 4)",
+    "description": "Objective, rigid, functional. The UI is a frame for the financial data. Color exists only to guide action.",
+    "emotional_tone": "Trust, Precision, Clarity, Authority"
+  },
+  "typography": {
+    "headings": {
+      "family": "Manrope",
+      "weights": ["600", "800"],
+      "tracking": "tracking-tight",
+      "usage": "Use for all page titles, card headers, and major stats. Don't be afraid of 'ExtraBold'."
+    },
+    "body": {
+      "family": "Inter",
+      "weights": ["400", "500"],
+      "tracking": "tracking-normal",
+      "usage": "Use for all form labels, table data, and help text. Maximize legibility."
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weights": ["400", "500"],
+      "usage": "MANDATORY for Invoice Numbers (e.g., #INV-001), Currency Amounts, and Dates."
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#18181B",
+        "foreground": "#FAFAFA",
+        "description": "Zinc 950 - The anchor. Used for primary buttons and active states."
+      },
+      "secondary": {
+        "DEFAULT": "#F4F4F5",
+        "foreground": "#18181B",
+        "description": "Zinc 100 - Used for secondary buttons and muted sections."
+      },
+      "accent": {
+        "DEFAULT": "#2563EB",
+        "foreground": "#FFFFFF",
+        "description": "Royal Blue - Used sparingly for 'New Invoice' or 'Pay Now' calls to action."
+      },
+      "background": {
+        "DEFAULT": "#FFFFFF",
+        "alt": "#F8FAFC",
+        "description": "Pure white for cards, Slate 50 for the app background."
+      },
+      "surface": {
+        "border": "#E2E8F0",
+        "input": "#F1F5F9"
+      },
+      "semantic": {
+        "success": {
+          "bg": "#DCFCE7",
+          "text": "#166534",
+          "border": "#86EFAC"
+        },
+        "warning": {
+          "bg": "#FEF3C7",
+          "text": "#92400E",
+          "border": "#FCD34D"
+        },
+        "error": {
+          "bg": "#FEE2E2",
+          "text": "#991B1B",
+          "border": "#FCA5A5"
+        }
+      }
+    },
+    "rules": [
+      "No gradients on backgrounds.",
+      "1px crisp borders are better than shadows.",
+      "Text must always pass APCA contrast checks.",
+      "Never use pure black (#000000) for text; use #18181B."
+    ]
+  },
+  "layout": {
+    "grid_system": {
+      "dashboard": {
+        "mode": "Bento Grid Mode B (High Density)",
+        "columns": "grid-cols-1 md:grid-cols-4 lg:grid-cols-12",
+        "gap": "gap-4 md:gap-6",
+        "rules": [
+          "Every pixel utilized.",
+          "Use col-span-X to create hierarchy.",
+          "Primary Chart: col-span-full md:col-span-8 row-span-2."
+        ]
+      },
+      "invoice_form": {
+        "mode": "Split View",
+        "structure": "Left: Input Form (Scrollable) | Right: Live Preview (Sticky)",
+        "mobile": "Stacked (Form first, Preview in modal or below)"
+      }
+    },
+    "spacing": {
+      "scale": "Generous. Use p-6 or p-8 for card internals.",
+      "containers": "Max width 1600px for dashboard, 800px for single invoice view."
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "Flat, 1px border (#E2E8F0), rounded-xl",
+      "hover": "shadow-sm border-zinc-300 transition-all duration-200",
+      "header": "border-b border-zinc-100 p-6",
+      "content": "p-6"
+    },
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground rounded-lg h-10 px-4 font-medium hover:bg-primary/90 shadow-sm",
+      "secondary": "bg-white border border-input hover:bg-accent hover:text-accent-foreground h-10 px-4 rounded-lg",
+      "ghost": "hover:bg-zinc-100 text-zinc-600 hover:text-zinc-900"
+    },
+    "inputs": {
+      "style": "h-10 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+      "label": "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 mb-2 block"
+    },
+    "tables": {
+      "style": "w-full caption-bottom text-sm",
+      "header": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "row": "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "cell": "p-4 align-middle [&:has([role=checkbox])]:pr-0 font-medium"
+    },
+    "badges": {
+      "paid": "inline-flex items-center rounded-full border border-green-200 bg-green-50 px-2.5 py-0.5 text-xs font-semibold text-green-700 transition-colors focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2",
+      "pending": "inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700",
+      "overdue": "inline-flex items-center rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700"
+    }
+  },
+  "visual_enhancers": {
+    "textures": [
+      "Subtle noise overlay on the sidebar background (opacity 0.02).",
+      "Dot pattern background for the empty state of invoice list."
+    ],
+    "shadows": {
+      "invoice_preview": "shadow-[0_0_15px_rgba(0,0,0,0.05),0_20px_40px_rgba(0,0,0,0.03)]"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px (Thin & Elegant)",
+      "usage": "Use for navigation, actions, and empty states."
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "transitions": {
+      "page_load": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: 'easeOut' }}",
+      "list_item": "initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ staggerChildren: 0.05 }}"
+    },
+    "micro_interactions": "Buttons scale down slightly (0.98) on click."
+  },
+  "media": {
+    "image_urls": {
+      "login_background": {
+        "url": "https://images.unsplash.com/photo-1766575288426-a2a80ce57747?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Modern architectural building with glass facade. Use with a dark overlay (bg-black/40) for text readability.",
+        "category": "background"
+      },
+      "user_avatar": {
+        "url": "https://images.pexels.com/photos/33871730/pexels-photo-33871730.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional businesswoman. Use in top-right user menu.",
+        "category": "avatar"
+      },
+      "client_avatar_1": {
+        "url": "https://images.unsplash.com/photo-1618593706014-06782cd3bb3b?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Man in black and white collared shirt. Use for client list sample.",
+        "category": "avatar"
+      },
+      "empty_state_illustration": {
+        "url": "https://images.pexels.com/photos/11028398/pexels-photo-11028398.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Minimalist card shadow. Use for 'No Invoices Found' empty state.",
+        "category": "illustration"
+      }
+    },
+    "rules": [
+      "Images must be rectangular or perfect circles (avatars).",
+      "No heavy drop shadows on images.",
+      "Use 'object-cover' for all avatars."
+    ]
+  },
+  "instructions_to_main_agent": {
+    "workflow": [
+      "1. Setup Tailwind config with the 'Swiss' color palette.",
+      "2. Create the Layout Shell (Sidebar + Topbar + Main Content Area).",
+      "3. Build the Dashboard with Bento Grid.",
+      "4. Implement the Invoice Form (Complex State Management).",
+      "5. Polish with Motion and Micro-interactions."
+    ],
+    "critical_reminders": [
+      "Do NOT use gradients for the main background. Keep it clean Slate-50.",
+      "Ensure the 'Create Invoice' button is the most prominent element on the screen.",
+      "Use 'JetBrains Mono' for all currency figures to ensure tabular alignment.",
+      "Tables should NOT have zebra striping by default. Use simple border separators.",
+      "Mobile responsiveness is key: The huge data tables must have horizontal scroll or card view on mobile."
+    ]
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this.",
+    "Don't make generic centered layouts. Use grids.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects only for sticky headers (backdrop-blur-md).",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Never use AI assistant Emoji characters."
+  ]
+}
