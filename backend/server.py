@@ -415,337 +415,101 @@ async def download_invoice_pdf(invoice_id: str, current_user: User = Depends(get
     else:
         due_date = invoice['due_date']
     
-    html_content = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <meta charset="UTF-8">
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-            
-            * {{
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }}
-            
-            body {{
-                font-family: 'Inter', sans-serif;
-                color: #18181B;
-                padding: 40px;
-                background: #FFFFFF;
-            }}
-            
-            .invoice-container {{
-                max-width: 800px;
-                margin: 0 auto;
-            }}
-            
-            .header {{
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                margin-bottom: 48px;
-                padding-bottom: 24px;
-                border-bottom: 2px solid #E2E8F0;
-            }}
-            
-            .company-info h1 {{
-                font-size: 32px;
-                font-weight: 800;
-                color: #18181B;
-                margin-bottom: 8px;
-            }}
-            
-            .company-info p {{
-                color: #64748B;
-                font-size: 14px;
-                line-height: 1.6;
-            }}
-            
-            .invoice-info {{
-                text-align: right;
-            }}
-            
-            .invoice-number {{
-                font-family: 'Courier New', monospace;
-                font-size: 24px;
-                font-weight: 700;
-                color: #2563EB;
-                margin-bottom: 8px;
-            }}
-            
-            .invoice-dates {{
-                font-size: 14px;
-                color: #64748B;
-                line-height: 1.8;
-            }}
-            
-            .invoice-dates strong {{
-                color: #18181B;
-            }}
-            
-            .billing-section {{
-                display: flex;
-                justify-content: space-between;
-                margin-bottom: 48px;
-            }}
-            
-            .billing-box {{
-                flex: 1;
-            }}
-            
-            .billing-box h3 {{
-                font-size: 12px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                color: #64748B;
-                margin-bottom: 12px;
-            }}
-            
-            .billing-box p {{
-                font-size: 14px;
-                line-height: 1.6;
-                color: #18181B;
-            }}
-            
-            .billing-box .name {{
-                font-weight: 600;
-                font-size: 16px;
-                margin-bottom: 4px;
-            }}
-            
-            table {{
-                width: 100%;
-                border-collapse: collapse;
-                margin-bottom: 32px;
-            }}
-            
-            thead {{
-                background: #F8FAFC;
-            }}
-            
-            th {{
-                text-align: left;
-                padding: 16px;
-                font-size: 12px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                color: #64748B;
-                border-bottom: 2px solid #E2E8F0;
-            }}
-            
-            th.right {{
-                text-align: right;
-            }}
-            
-            td {{
-                padding: 16px;
-                font-size: 14px;
-                border-bottom: 1px solid #F1F5F9;
-            }}
-            
-            td.right {{
-                text-align: right;
-                font-family: 'Courier New', monospace;
-                font-weight: 500;
-            }}
-            
-            .item-name {{
-                font-weight: 600;
-                color: #18181B;
-                margin-bottom: 4px;
-            }}
-            
-            .item-description {{
-                font-size: 13px;
-                color: #64748B;
-            }}
-            
-            .totals-section {{
-                display: flex;
-                justify-content: flex-end;
-                margin-bottom: 48px;
-            }}
-            
-            .totals {{
-                width: 300px;
-            }}
-            
-            .total-row {{
-                display: flex;
-                justify-content: space-between;
-                padding: 12px 0;
-                font-size: 14px;
-            }}
-            
-            .total-row.subtotal {{
-                color: #64748B;
-            }}
-            
-            .total-row.tax {{
-                color: #64748B;
-                border-bottom: 1px solid #E2E8F0;
-                padding-bottom: 16px;
-                margin-bottom: 16px;
-            }}
-            
-            .total-row.final {{
-                font-size: 20px;
-                font-weight: 700;
-                color: #18181B;
-                padding-top: 16px;
-                border-top: 2px solid #18181B;
-            }}
-            
-            .total-row .amount {{
-                font-family: 'Courier New', monospace;
-            }}
-            
-            .notes-section {{
-                margin-top: 48px;
-                padding: 24px;
-                background: #F8FAFC;
-                border-radius: 8px;
-            }}
-            
-            .notes-section h3 {{
-                font-size: 12px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                color: #64748B;
-                margin-bottom: 12px;
-            }}
-            
-            .notes-section p {{
-                font-size: 14px;
-                line-height: 1.6;
-                color: #18181B;
-            }}
-            
-            .status-badge {{
-                display: inline-block;
-                padding: 6px 12px;
-                border-radius: 20px;
-                font-size: 12px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-            }}
-            
-            .status-paid {{
-                background: #DCFCE7;
-                color: #166534;
-                border: 1px solid #86EFAC;
-            }}
-            
-            .status-pending {{
-                background: #FEF3C7;
-                color: #92400E;
-                border: 1px solid #FCD34D;
-            }}
-            
-            .status-overdue {{
-                background: #FEE2E2;
-                color: #991B1B;
-                border: 1px solid #FCA5A5;
-            }}
-        </style>
-    </head>
-    <body>
-        <div class="invoice-container">
-            <div class="header">
-                <div class="company-info">
-                    <h1>{user.get('company_name') or user.get('full_name')}</h1>
-                    <p>{user.get('email')}</p>
-                </div>
-                <div class="invoice-info">
-                    <div class="invoice-number">{invoice['invoice_number']}</div>
-                    <div class="invoice-dates">
-                        <div><strong>Issue Date:</strong> {issue_date.strftime('%b %d, %Y')}</div>
-                        <div><strong>Due Date:</strong> {due_date.strftime('%b %d, %Y')}</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="billing-section">
-                <div class="billing-box">
-                    <h3>Billed To</h3>
-                    <p class="name">{invoice['client_name']}</p>
-                    <p>{invoice['client_email']}</p>
-                    {f'<p>{invoice["client_address"]}</p>' if invoice.get('client_address') else ''}
-                </div>
-                <div class="billing-box">
-                    <h3>Status</h3>
-                    <span class="status-badge status-{invoice['status']}">{invoice['status']}</span>
-                </div>
-            </div>
-            
-            <table>
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th class="right">Qty</th>
-                        <th class="right">Price</th>
-                        <th class="right">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-    """
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=letter, topMargin=0.75*inch, bottomMargin=0.75*inch)
     
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle('Title', parent=styles['Heading1'], fontSize=24, textColor=colors.HexColor('#18181B'), spaceAfter=6)
+    heading_style = ParagraphStyle('Heading', parent=styles['Heading2'], fontSize=14, textColor=colors.HexColor('#64748B'), spaceAfter=12)
+    normal_style = ParagraphStyle('Normal', parent=styles['Normal'], fontSize=10, textColor=colors.HexColor('#18181B'))
+    right_align_style = ParagraphStyle('RightAlign', parent=styles['Normal'], fontSize=10, alignment=TA_RIGHT)
+    
+    story = []
+    
+    company_name = user.get('company_name') or user.get('full_name')
+    story.append(Paragraph(company_name, title_style))
+    story.append(Paragraph(user.get('email'), normal_style))
+    story.append(Spacer(1, 0.3*inch))
+    
+    story.append(Paragraph(f"<b>Invoice: {invoice['invoice_number']}</b>", heading_style))
+    story.append(Paragraph(f"Issue Date: {issue_date.strftime('%b %d, %Y')}", normal_style))
+    story.append(Paragraph(f"Due Date: {due_date.strftime('%b %d, %Y')}", normal_style))
+    story.append(Spacer(1, 0.3*inch))
+    
+    story.append(Paragraph("<b>BILLED TO</b>", heading_style))
+    story.append(Paragraph(invoice['client_name'], normal_style))
+    story.append(Paragraph(invoice['client_email'], normal_style))
+    if invoice.get('client_address'):
+        story.append(Paragraph(invoice['client_address'], normal_style))
+    story.append(Spacer(1, 0.3*inch))
+    
+    table_data = [['Item', 'Qty', 'Price', 'Total']]
     for item in invoice['items']:
-        html_content += f"""
-                    <tr>
-                        <td>
-                            <div class="item-name">{item['product_name']}</div>
-                            {f'<div class="item-description">{item["description"]}</div>' if item.get('description') else ''}
-                        </td>
-                        <td class="right">{item['quantity']}</td>
-                        <td class="right">${item['price']:.2f}</td>
-                        <td class="right">${item['total']:.2f}</td>
-                    </tr>
-        """
+        item_name = item['product_name']
+        if item.get('description'):
+            item_name += f"<br/><font size=8 color='#64748B'>{item['description']}</font>"
+        table_data.append([
+            Paragraph(item_name, normal_style),
+            str(item['quantity']),
+            f"${item['price']:.2f}",
+            f"${item['total']:.2f}"
+        ])
     
-    html_content += f"""
-                </tbody>
-            </table>
-            
-            <div class="totals-section">
-                <div class="totals">
-                    <div class="total-row subtotal">
-                        <span>Subtotal</span>
-                        <span class="amount">${invoice['subtotal']:.2f}</span>
-                    </div>
-                    <div class="total-row tax">
-                        <span>Tax ({invoice['tax_rate']}%)</span>
-                        <span class="amount">${invoice['tax_amount']:.2f}</span>
-                    </div>
-                    <div class="total-row final">
-                        <span>Total</span>
-                        <span class="amount">${invoice['total']:.2f}</span>
-                    </div>
-                </div>
-            </div>
-            
-            {f'''<div class="notes-section">
-                <h3>Notes</h3>
-                <p>{invoice['notes']}</p>
-            </div>''' if invoice.get('notes') else ''}
-        </div>
-    </body>
-    </html>
-    """
+    table = Table(table_data, colWidths=[3.5*inch, 0.75*inch, 1*inch, 1*inch])
+    table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#F8FAFC')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.HexColor('#64748B')),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('ALIGN', (1, 0), (-1, -1), 'RIGHT'),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 10),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 12),
+        ('TOPPADDING', (0, 0), (-1, 0), 12),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#E2E8F0')),
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+    ]))
     
-    font_config = FontConfiguration()
-    pdf_bytes = HTML(string=html_content).write_pdf(font_config=font_config)
+    story.append(table)
+    story.append(Spacer(1, 0.3*inch))
     
-    pdf_stream = BytesIO(pdf_bytes)
+    totals_data = [
+        ['Subtotal', f"${invoice['subtotal']:.2f}"],
+        [f"Tax ({invoice['tax_rate']}%)", f"${invoice['tax_amount']:.2f}"],
+        ['', ''],
+        ['<b>TOTAL</b>', f"<b>${invoice['total']:.2f}</b>"]
+    ]
+    
+    totals_table = Table(totals_data, colWidths=[4.5*inch, 1.75*inch])
+    totals_table.setStyle(TableStyle([
+        ('ALIGN', (0, 0), (-1, -1), 'RIGHT'),
+        ('FONTNAME', (0, -1), (-1, -1), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, -1), (-1, -1), 14),
+        ('LINEABOVE', (0, -1), (-1, -1), 2, colors.HexColor('#18181B')),
+        ('TOPPADDING', (0, -1), (-1, -1), 12),
+    ]))
+    
+    story.append(totals_table)
+    
+    if invoice.get('notes'):
+        story.append(Spacer(1, 0.4*inch))
+        story.append(Paragraph("<b>NOTES</b>", heading_style))
+        story.append(Paragraph(invoice['notes'], normal_style))
+    
+    story.append(Spacer(1, 0.3*inch))
+    status_colors = {
+        'paid': '#166534',
+        'pending': '#92400E',
+        'overdue': '#991B1B'
+    }
+    status_color = status_colors.get(invoice['status'], '#18181B')
+    story.append(Paragraph(f"<b>Status: <font color='{status_color}'>{invoice['status'].upper()}</font></b>", normal_style))
+    
+    doc.build(story)
+    
+    buffer.seek(0)
     
     return StreamingResponse(
-        pdf_stream,
+        buffer,
         media_type="application/pdf",
         headers={"Content-Disposition": f"attachment; filename={invoice['invoice_number']}.pdf"}
     )
